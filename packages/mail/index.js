@@ -1,6 +1,6 @@
 'use strict';
 // Issues 3 (L4ALL) and 5 (Dussmann): login emails learners say they never got.
-const { out, mailer, users, CliError, EXIT } = require('@inrebus/core');
+const { out, mailer, users, csv, CliError, EXIT } = require('@inrebus/core');
 
 // Which "how do I get in" email a learner needs, if any.
 function loginEmailType(u) {
@@ -141,6 +141,23 @@ const commands = {
         ['id', 'user', 'type', 'status', 'tries', 'reason']);
       return EXIT.OK;
     },
+  },
+};
+commands.export = {
+  usage: 'mail export [--out delivery-evidence.csv]',
+  summary: 'Latest delivery status per address, as evidence for hr-moodle-import --delivery-evidence',
+  run(a, ctx) {
+    const latest = new Map();
+    for (const m of ctx.state.maillog) latest.set(m.to.toLowerCase(), m);
+    const rows = [...latest.values()].map((m) => ({
+      email: m.to.toLowerCase(), delivery_status: m.status, reason: m.reason || '',
+      message_id: m.id, type: m.type, attempts: m.attempts,
+    }));
+    if (!rows.length) out.warn('no records to export (mail still goes through Aruba?)');
+    const rel = typeof a.out === 'string' ? require('path').resolve(a.out) : 'mail/delivery-evidence.csv';
+    out.file(ctx.write(rel, csv.stringify(rows, ['email', 'delivery_status', 'reason', 'message_id', 'type', 'attempts'])));
+    out.line(`${rows.length} address(es) · ${rows.filter((r) => r.delivery_status === 'delivered').length} delivered`);
+    return { code: EXIT.OK, rows };
   },
 };
 commands.resend = { ...commands.send, summary: 'Same as send' };

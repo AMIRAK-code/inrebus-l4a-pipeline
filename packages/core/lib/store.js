@@ -30,7 +30,7 @@ function context({ dryRun = false, state } = {}) {
     state: state || load(),
     written: [],
     write(rel, content) {
-      const full = path.join(outDir(), rel);
+      const full = path.isAbsolute(rel) ? rel : path.join(outDir(), rel);
       if (ctx.dryRun) { ctx.written.push(`(dry-run) ${display(full)}`); return display(full); }
       fs.mkdirSync(path.dirname(full), { recursive: true });
       fs.writeFileSync(full, content);

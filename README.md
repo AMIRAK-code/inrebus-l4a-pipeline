@@ -77,6 +77,24 @@ Exit codes (for schedulers): `0` ok · `1` a check failed · `2` usage · `3` **
 Decisions still open (the pipeline holds on them): who supplies the approved learner list,
 how existing accounts are matched (`--match email|taxcode`), who from HR and IT approves the pilot.
 
+## Cross-test with hr-moodle-import (Stage 3)
+
+[automatic-checker-L4ALL](https://github.com/Farazhaghgoo/automatic-checker-L4ALL) is the real
+HR → Moodle import tool. `npm run test:checker` drives it (Python 3.11+) against its simulated
+Moodle, seeded with the same 5 learners, and hands it delivery evidence from the inrebus outbox:
+
+```powershell
+git clone https://github.com/Farazhaghgoo/automatic-checker-L4ALL.git ..\checker
+npm run test:checker        # CHECKER_DIR / CHECKER_PYTHON to override paths
+npx inrebus mail export --out delivery-evidence.csv   # feeds hr-moodle-import --delivery-evidence
+```
+
+Covered: baseline, replay, crash recovery, Italian Excel (`;`, `matricola/nome/cognome`, cp1252),
+changed email, multi-course cell, typo and shared-mailbox checks, `run-folder`, evidence hand-off.
+Known gaps found: a client-domain typo (`dussman.example`) passes once the pilot allowlist is
+emptied; delivery evidence is applied only on the run that creates the account, so a bounce
+reported later never reaches the HR report (kept as a `todo` test).
+
 ## Layout
 
 ```
