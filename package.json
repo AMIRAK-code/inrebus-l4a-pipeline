@@ -1,0 +1,17 @@
+{
+  "name": "inrebus-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sandbox demo of the inrebus CLI pipeline for the L4A platform (L4ALL & Dussmann), with 5 test learners.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node scripts/demo.js",
+    "inrebus": "node packages/cli/bin/inrebus.js"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}

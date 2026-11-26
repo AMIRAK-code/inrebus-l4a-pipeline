@@ -1,0 +1,8 @@
+{
+  "name": "@inrebus/mail",
+  "version": "0.1.0",
+  "description": "Issues 3 & 5 · trace sending records, Postfix outbox + Brevo relay, resend.",
+  "main": "index.js",
+  "license": "UNLICENSED",
+  "dependencies": { "@inrebus/core": "*" }
+}

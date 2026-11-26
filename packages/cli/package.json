@@ -1,0 +1,13 @@
+{
+  "name": "@inrebus/cli",
+  "version": "0.1.0",
+  "description": "The inrebus command: one entry point for every package and the automation pipeline.",
+  "main": "index.js",
+  "bin": { "inrebus": "bin/inrebus.js" },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@inrebus/core": "*", "@inrebus/sandbox": "*", "@inrebus/desk": "*", "@inrebus/certs": "*",
+    "@inrebus/mail": "*", "@inrebus/auth": "*", "@inrebus/import": "*", "@inrebus/welcome": "*",
+    "@inrebus/rollout": "*", "@inrebus/scorm": "*", "@inrebus/pipeline": "*"
+  }
+}

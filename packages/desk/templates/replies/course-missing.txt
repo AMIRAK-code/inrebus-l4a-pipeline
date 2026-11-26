@@ -1,0 +1,7 @@
+Hello {first_name},
+
+after you sign in, open “My courses” from the menu to find your course.
+If it is still missing, reply to this email and tell us the course name.
+
+Thank you,
+L4A help desk

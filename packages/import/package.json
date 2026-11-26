@@ -1,0 +1,8 @@
+{
+  "name": "@inrebus/import",
+  "version": "0.1.0",
+  "description": "Stage 3 idea · validate and run an HR-approved learner list.",
+  "main": "index.js",
+  "license": "UNLICENSED",
+  "dependencies": { "@inrebus/core": "*" }
+}

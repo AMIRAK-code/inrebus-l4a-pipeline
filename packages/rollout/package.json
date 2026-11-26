@@ -1,0 +1,8 @@
+{
+  "name": "@inrebus/rollout",
+  "version": "0.1.0",
+  "description": "Issue 6 · pilot, HR+IT gate, batches and 24-hour follow-up for HR.",
+  "main": "index.js",
+  "license": "UNLICENSED",
+  "dependencies": { "@inrebus/core": "*", "@inrebus/welcome": "*" }
+}

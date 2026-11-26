@@ -1,0 +1,8 @@
+{
+  "name": "@inrebus/welcome",
+  "version": "0.1.0",
+  "description": "Issues 4 & 6 · one welcome email for new learners, notice for existing ones.",
+  "main": "index.js",
+  "license": "UNLICENSED",
+  "dependencies": { "@inrebus/core": "*" }
+}

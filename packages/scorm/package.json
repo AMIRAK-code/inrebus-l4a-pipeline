@@ -1,0 +1,8 @@
+{
+  "name": "@inrebus/scorm",
+  "version": "0.1.0",
+  "description": "Issue 7 · compare attempts and test the package exit setting.",
+  "main": "index.js",
+  "license": "UNLICENSED",
+  "dependencies": { "@inrebus/core": "*" }
+}

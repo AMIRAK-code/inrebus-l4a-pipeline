@@ -1,0 +1,8 @@
+{
+  "name": "@inrebus/auth",
+  "version": "0.1.0",
+  "description": "Issue 5 · route learners to Microsoft sign-in or a Moodle login.",
+  "main": "index.js",
+  "license": "UNLICENSED",
+  "dependencies": { "@inrebus/core": "*", "@inrebus/mail": "*" }
+}

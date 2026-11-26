@@ -1,0 +1,6 @@
+Dear {first_name},
+
+your certificate is being processed.
+
+Kind regards,
+L4A help desk

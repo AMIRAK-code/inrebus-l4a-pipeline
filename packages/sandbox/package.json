@@ -1,0 +1,8 @@
+{
+  "name": "@inrebus/sandbox",
+  "version": "0.1.0",
+  "description": "Create, inspect and reset the 5-learner L4A sandbox.",
+  "main": "index.js",
+  "license": "UNLICENSED",
+  "dependencies": { "@inrebus/core": "*", "@inrebus/desk": "*", "@inrebus/import": "*" }
+}

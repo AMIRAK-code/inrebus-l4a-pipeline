@@ -1,0 +1,7 @@
+{
+  "name": "@inrebus/core",
+  "version": "0.1.0",
+  "description": "Shared sandbox state, simulated mail path (Postfix -> Brevo), CSV and output helpers.",
+  "main": "index.js",
+  "license": "UNLICENSED"
+}

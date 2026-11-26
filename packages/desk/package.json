@@ -1,0 +1,8 @@
+{
+  "name": "@inrebus/desk",
+  "version": "0.1.0",
+  "description": "Issue 1 · help-desk audit, opening hours and reply-template lint.",
+  "main": "index.js",
+  "license": "UNLICENSED",
+  "dependencies": { "@inrebus/core": "*" }
+}

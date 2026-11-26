@@ -1,0 +1,8 @@
+{
+  "name": "@inrebus/certs",
+  "version": "0.1.0",
+  "description": "Issue 2 · certificate gap finder, Excel round-trip and regeneration check.",
+  "main": "index.js",
+  "license": "UNLICENSED",
+  "dependencies": { "@inrebus/core": "*" }
+}
