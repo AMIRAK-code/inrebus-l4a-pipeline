@@ -13,7 +13,7 @@ Never upload this to production.
 
 - **Usernames** look like Italian tax codes (lower case, as Inaz uses) but are fake: every surname code is `TST` and the
   birthplace code is `Z999`, which does not exist.
-- **`idnumber`** 900001–900025 stands in for the Inaz `idres`.
+- **`idnumber`** 900001–900060 stands in for the Inaz `idres`.
 - **Emails** use plus-addressing on one test mailbox (`test.inaz+NN@inrebusdl.it (NN = 01–60)`): create `test.inaz@inrebusdl.it` in the
   inrebusdl.it cPanel (*Email Accounts*), or replace the domain with a test inbox you control.
 - **All in cohort `INAZ_TEST`**, so the plugin's re-enable and invite rollouts can target them.
