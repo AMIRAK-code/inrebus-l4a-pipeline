@@ -34,6 +34,19 @@ $download = optional_param('download', '', PARAM_ALPHANUM);
 admin_externalpage_setup('local_inrebus_certgaps', '', ['course' => $courseid]);
 require_capability('local/inrebus:view', context_system::instance());
 
+// Site profile: the certificate report is only for L4ALL (or when the site is not set).
+if (!\local_inrebus\local\registry::applies('certificate_gaps')) {
+    $PAGE->set_url(new moodle_url('/local/inrebus/certs.php'));
+    $PAGE->set_context(context_system::instance());
+    $PAGE->set_title(get_string('certgaps', 'local_inrebus'));
+    $PAGE->set_heading(get_string('certgaps', 'local_inrebus'));
+    echo $OUTPUT->header();
+    echo $OUTPUT->heading(get_string('certgaps', 'local_inrebus'));
+    echo $OUTPUT->notification(get_string('notusedonthissite', 'local_inrebus'), \core\output\notification::NOTIFY_INFO);
+    echo $OUTPUT->footer();
+    exit;
+}
+
 $perpage = 50;
 $config = \local_inrebus\local\cert_gaps::required_fields();
 $fields = $config['fields'];

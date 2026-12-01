@@ -18,32 +18,36 @@ Copy this folder to `local/inrebus` (Moodle 5.1 and later: `public/local/inrebus
 *Site administration > Plugins > Install plugins*. Then visit *Site administration > Notifications*.
 Settings: *Site administration > Plugins > Local plugins > INREBUS platform health > Settings*.
 
+First set **Site** (the first setting): *L4ALL*, *Dussmann* or *Both* (default). The plugin serves two sites, and
+the choice hides the checks, pages and settings that belong to the other one (for example the certificate gaps
+report on Dussmann). With *Both* everything is shown.
+
 ## What it covers
 
-| Issue | Check | What it finds | Fix (handler) |
-|---|---|---|---|
-| all | `cron_running` | Cron not running (every email and task here depends on it) | — |
-| 3, 5, 6 | `task_failures` | Password-email, messaging or plugin tasks failing | `clearfaildelay` |
-| Stage 3 | `webservice_ready` | Web services / REST / the 6 functions the HR importer needs | — |
-| 3 | `smtp_config` | Moodle logging in to SMTP or sending as a shared human mailbox (e.g. the help desk) | `usenoreply` |
-| 3, 5 | `smtp_reachable` | The server cannot reach its SMTP host ("Network is unreachable") | — |
-| all | `email_diversion` | Production diverting mail, or a dev copy able to email real learners | — |
-| 3, 5 | `password_emails_pending` | New accounts whose password email never went out | `resend` |
-| 3, 5, 6 | `email_failures` | Emails Moodle failed to send (kept for tracing; temporary vs permanent errors) | `retrynow`, `retrygaveup` |
-| 3 | `bounce_threshold` | Users Moodle stopped emailing after bounces | `resetbounces` |
-| 5, 6 | `recipient_domains` | Invalid addresses and likely domain typos (e.g. `dussman` vs `dussmann`) | — |
-| 5 | `signin_methods` | Users per sign-in method, external sign-in (Inaz), accounts waiting for a password | — |
-| 5, 6 | `email_disabled` | Active users with email switched off (`emailstop`) | via a re-enable rollout |
-| 5, 6 | `placeholder_emails` | Placeholder addresses that can never receive mail | — |
-| 6 | `inaz_sync` | The daily Inaz enrolment import did not run | — |
-| 3, 5 | `brevo_smtp` | Moodle not yet sending through Brevo, or the sender domain not authenticated | `testsend` |
-| 3, 5, 6 | `brevo_events` | Hard bounces, blocks, invalid addresses reported by Brevo | `syncnow` |
-| 4 | `welcome_config` | Welcome email setup, duplicates with core's enrolment welcome | `disablecorewelcome` |
-| 6 | `rollout_status` | Rollouts waiting at the gate, failure rates | `retryfailedinvites` |
-| 2 | `certificate_gaps` | Learners who completed a course but miss details a certificate needs | — (report + Excel export) |
-| 1 | `support_contact` | No help-desk page for learners, support email mixed with no-reply | `usesupportpage` |
-| 7 | `scorm_settings` | SCORM settings that make completion go backwards on reopen | `applysafe` |
-| 7 | `scorm_lost_completion` | Learners whose completed attempt no longer counts | `recalculate` |
+| Issue | Site | Check | What it finds | Fix (handler) |
+|---|---|---|---|---|
+| all | Both | `cron_running` | Cron not running (every email and task here depends on it) | — |
+| 3, 5, 6 | Both | `task_failures` | Password-email, messaging or plugin tasks failing | `clearfaildelay` |
+| Stage 3 | Both | `webservice_ready` | Web services / REST / the 6 functions the HR importer needs | — |
+| 3 | Both | `smtp_config` | Moodle logging in to SMTP or sending as a shared human mailbox (e.g. the help desk) | `usenoreply` |
+| 3, 5 | Both | `smtp_reachable` | The server cannot reach its SMTP host ("Network is unreachable") | — |
+| all | Both | `email_diversion` | Production diverting mail, or a dev copy able to email real learners | — |
+| 3, 5 | Both | `password_emails_pending` | New accounts whose password email never went out | `resend` |
+| 3, 5, 6 | Both | `email_failures` | Emails Moodle failed to send (kept for tracing; temporary vs permanent errors) | `retrynow`, `retrygaveup` |
+| 3 | Both | `bounce_threshold` | Users Moodle stopped emailing after bounces | `resetbounces` |
+| 5, 6 | Both | `recipient_domains` | Invalid addresses and likely domain typos (e.g. `dussman` vs `dussmann`) | — |
+| 5 | Both | `signin_methods` | Users per sign-in method, external sign-in (Inaz), accounts waiting for a password | — |
+| 5, 6 | Dussmann | `email_disabled` | Active users with email switched off (`emailstop`) | via a re-enable rollout |
+| 5, 6 | Dussmann | `placeholder_emails` | Placeholder addresses that can never receive mail | — |
+| 6 | Dussmann | `inaz_sync` | The daily Inaz enrolment import did not run | — |
+| 3, 5 | Both | `brevo_smtp` | Moodle not yet sending through Brevo, or the sender domain not authenticated | `testsend` |
+| 3, 5, 6 | Both | `brevo_events` | Hard bounces, blocks, invalid addresses reported by Brevo | `syncnow` |
+| 4 | L4ALL | `welcome_config` | Welcome email setup, duplicates with core's enrolment welcome | `disablecorewelcome` |
+| 6 | Both | `rollout_status` | Rollouts waiting at the gate, failure rates | `retryfailedinvites` |
+| 2 | L4ALL | `certificate_gaps` | Learners who completed a course but miss details a certificate needs | — (report + Excel export) |
+| 1 | L4ALL | `support_contact` | No help-desk page for learners, support email mixed with no-reply | `usesupportpage` |
+| 7 | Dussmann | `scorm_settings` | SCORM settings that make completion go backwards on reopen | `applysafe` |
+| 7 | Dussmann | `scorm_lost_completion` | Learners whose completed attempt no longer counts | `recalculate` |
 
 ### Pages
 - **Dashboard** (`/local/inrebus/index.php`): all checks grouped by area, with fix buttons and the last 20 handler runs.

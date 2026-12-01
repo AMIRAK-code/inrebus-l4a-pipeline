@@ -243,4 +243,28 @@ final class welcome_test extends \advanced_testcase {
         $result = (new welcome_config())->fix('disablecorewelcome', false);
         $this->assertFalse($result->success);
     }
+
+    /**
+     * The Dussmann profile uses core's enrolment welcome: this observer sends nothing.
+     */
+    public function test_dussmann_profile_sends_nothing(): void {
+        $this->resetAfterTest();
+        $sink = $this->redirectEmails();
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course();
+        $this->enable_welcome([$course]);
+        set_config('siteprofile', 'dussmann', 'local_inrebus');
+        $user = $generator->create_user();
+
+        $generator->enrol_user($user->id, $course->id);
+        $this->assertCount(0, $this->welcome_rows($user->id, $course->id));
+        $this->assertCount(0, $sink->get_messages());
+
+        // The L4ALL profile still sends.
+        set_config('siteprofile', 'l4a', 'local_inrebus');
+        $other = $generator->create_user();
+        $generator->enrol_user($other->id, $course->id);
+        $this->assertCount(1, $this->welcome_rows($other->id, $course->id));
+        $sink->close();
+    }
 }

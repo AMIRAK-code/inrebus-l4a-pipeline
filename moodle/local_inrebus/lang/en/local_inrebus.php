@@ -49,6 +49,12 @@ $string['messageprovider:gaterequest'] = 'A rollout pilot is waiting for approva
 
 // Settings: general.
 $string['generalheading'] = 'General';
+$string['siteprofile'] = 'Site';
+$string['siteprofile_desc'] = 'Which site this is. The plugin serves two sites: L4ALL (help desk, certificates, course welcome email) and Dussmann (login email, invitation rollout, Inaz, SCORM completion). Choose the site to hide the checks, pages and settings that belong to the other one. "Both" shows everything.';
+$string['siteprofile_all'] = 'Both (show everything)';
+$string['siteprofile_l4a'] = 'L4ALL';
+$string['siteprofile_dussmann'] = 'Dussmann';
+$string['notusedonthissite'] = 'This is not used on this site. Change the Site setting to see it.';
 $string['environment'] = 'This site is';
 $string['environment_desc'] = 'Production sites must never divert email; development copies must always divert it. The email diversion check uses this.';
 $string['environment_production'] = 'Production';

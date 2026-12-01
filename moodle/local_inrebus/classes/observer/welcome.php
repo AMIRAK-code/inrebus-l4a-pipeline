@@ -63,6 +63,10 @@ final class welcome {
             if (!get_config('local_inrebus', 'welcomeenabled')) {
                 return;
             }
+            // Dussmann uses core's enrolment welcome; this email is L4ALL only.
+            if (get_config('local_inrebus', 'siteprofile') === 'dussmann') {
+                return;
+            }
             $courseid = (int) $event->courseid;
             if (!in_array($courseid, self::listed_courses(), true)) {
                 return;

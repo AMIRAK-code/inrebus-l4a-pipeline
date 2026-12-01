@@ -61,14 +61,54 @@ final class registry {
         'inaz_completion',
     ];
 
+    /** @var string[] Valid site profiles: both sites, L4ALL, Dussmann. */
+    public const SITE_PROFILES = ['all', 'l4a', 'dussmann'];
+
+    /** @var array<string, string[]> Checks that belong to one site only. A check not listed is for both. */
+    public const PROFILES = [
+        'certificate_gaps' => ['l4a'],
+        'support_contact' => ['l4a'],
+        'welcome_config' => ['l4a'],
+        'email_disabled' => ['dussmann'],
+        'placeholder_emails' => ['dussmann'],
+        'inaz_sync' => ['dussmann'],
+        'inaz_completion' => ['dussmann'],
+        'scorm_settings' => ['dussmann'],
+        'scorm_lost_completion' => ['dussmann'],
+    ];
+
     /**
-     * Every available check. A check class that is missing or fails to construct is skipped.
+     * The site profile: 'all' (not set), 'l4a' or 'dussmann'.
+     *
+     * @return string
+     */
+    public static function profile(): string {
+        $profile = (string) get_config('local_inrebus', 'siteprofile');
+        return in_array($profile, self::SITE_PROFILES, true) ? $profile : 'all';
+    }
+
+    /**
+     * Whether a check applies to the current site profile.
+     *
+     * @param string $id Check id.
+     * @return bool
+     */
+    public static function applies(string $id): bool {
+        $profile = self::profile();
+        return $profile === 'all' || !isset(self::PROFILES[$id]) || in_array($profile, self::PROFILES[$id], true);
+    }
+
+    /**
+     * Every available check for the current site profile. A check class that is missing or fails to construct is skipped.
      *
      * @return base[]
      */
     public static function get_checks(): array {
         $checks = [];
         foreach (self::CHECKS as $id) {
+            if (!self::applies($id)) {
+                continue;
+            }
             $check = self::get_check($id);
             if ($check) {
                 $checks[] = $check;
@@ -78,12 +118,22 @@ final class registry {
     }
 
     /**
-     * One check by id.
+     * One check by id, only when it applies to the current site profile.
      *
      * @param string $id
      * @return base|null
      */
     public static function get_check(string $id): ?base {
+        return self::applies($id) ? self::get_check_any($id) : null;
+    }
+
+    /**
+     * One check by id, whatever the site profile.
+     *
+     * @param string $id
+     * @return base|null
+     */
+    public static function get_check_any(string $id): ?base {
         if (!in_array($id, self::CHECKS, true)) {
             return null;
         }
