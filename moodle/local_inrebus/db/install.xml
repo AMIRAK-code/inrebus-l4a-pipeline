@@ -35,6 +35,7 @@
         <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false"/>
         <FIELD NAME="cohortid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Learners to invite"/>
         <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Course the invitation is for"/>
+        <FIELD NAME="mode" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="invite" SEQUENCE="false" COMMENT="invite = send an invitation email; reenable = switch email back on (emailstop 0) and send nothing"/>
         <FIELD NAME="pilotsize" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="20" SEQUENCE="false"/>
         <FIELD NAME="batchsize" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="250" SEQUENCE="false"/>
         <FIELD NAME="status" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="draft" SEQUENCE="false" COMMENT="draft, pilot, awaitinggate, approved, done, rejected"/>
@@ -64,6 +65,7 @@
         <FIELD NAME="batchno" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="0 = pilot"/>
         <FIELD NAME="status" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="queued" SEQUENCE="false" COMMENT="queued, sent, failed, skipped"/>
         <FIELD NAME="emailid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="local_inrebus_email.id of the invitation"/>
+        <FIELD NAME="prevemailstop" TYPE="int" LENGTH="1" NOTNULL="false" SEQUENCE="false" COMMENT="reenable mode: user.emailstop before the change, so it can be reverted"/>
         <FIELD NAME="timesent" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
       </FIELDS>
       <KEYS>
@@ -74,6 +76,29 @@
       <INDEXES>
         <INDEX NAME="rolloutuser" UNIQUE="true" FIELDS="rolloutid, userid"/>
         <INDEX NAME="rolloutstatus" UNIQUE="false" FIELDS="rolloutid, status"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_inrebus_brevo_event" COMMENT="Delivery events reported by Brevo (webhook or API sync)">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="email" TYPE="char" LENGTH="254" NOTNULL="true" SEQUENCE="false" COMMENT="Recipient address, lower case"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Matched Moodle user; 0 = no match"/>
+        <FIELD NAME="event" TYPE="char" LENGTH="32" NOTNULL="true" SEQUENCE="false" COMMENT="delivered, hard_bounce, soft_bounce, blocked, invalid_email, deferred, spam, unsubscribed, ..."/>
+        <FIELD NAME="messageid" TYPE="char" LENGTH="255" NOTNULL="true" DEFAULT="" SEQUENCE="false"/>
+        <FIELD NAME="reason" TYPE="text" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="subject" TYPE="char" LENGTH="255" NOTNULL="true" DEFAULT="" SEQUENCE="false"/>
+        <FIELD NAME="eventtime" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="When Brevo recorded the event"/>
+        <FIELD NAME="source" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="webhook" SEQUENCE="false" COMMENT="webhook or api"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="emailtime" UNIQUE="false" FIELDS="email, eventtime"/>
+        <INDEX NAME="eventtime" UNIQUE="false" FIELDS="event, eventtime"/>
+        <INDEX NAME="userid" UNIQUE="false" FIELDS="userid"/>
+        <INDEX NAME="dedupe" UNIQUE="false" FIELDS="messageid, event"/>
       </INDEXES>
     </TABLE>
     <TABLE NAME="local_inrebus_checklog" COMMENT="History of health check results">

@@ -81,6 +81,39 @@ final class mailer {
 Checks live at `classes/check/<id>.php`, class `\local_inrebus\check\<id>`, extending `base`.
 Each check needs the string `check<id>` (its name). Tasks need `task_<name>` strings, owned by the module that owns the task.
 
+## Round 2 (1 Dec): Dussmann facts and Brevo
+
+Second site (Moodle 5), as described by its platform owner:
+- Two sign-in kinds: most users sign in through an **external HR system** (Inaz) via a custom login hook and get no
+  password email; a minority use Moodle manual accounts. Their `auth` value is configurable (`externalauths` setting): do not assume a name.
+- External users are created and enrolled daily by custom code outside Moodle that calls `enrol_get_plugin('manual')->enrol_user()`;
+  the **core** manual-enrolment welcome email (from no-reply) is what learners should receive.
+- **Causes of missing email** to design for: `user.emailstop = 1` left on for most external users; the server cannot reach
+  its SMTP host (`SMTP connect() failed ... Network is unreachable`); many placeholder addresses.
+- No Microsoft/OAuth2 sign-in. Brevo will be the SMTP sender for both sites; nothing account-specific is hard-coded.
+
+New settings: `brevoapikey`, `brevosenderdomain`, `brevowebhooktoken`, `placeholderpatterns` (lines), `externalauths` (lines), `inaztaskclass`.
+New table `local_inrebus_brevo_event` (email, userid, event, messageid, reason, subject, eventtime, source, timecreated).
+New fields: `local_inrebus_rollout.mode` (`invite` | `reenable`), `local_inrebus_rollout_user.prevemailstop` (nullable).
+
+### Shared API owned by the brevo module
+```php
+namespace local_inrebus\local;
+final class brevo {
+    /** True when an API key is configured. */
+    public static function configured(): bool;
+    /** Latest stored event for an address (lower-cased), or null. */
+    public static function latest_event(string $email): ?\stdClass;
+    /** 'permanent' (hard_bounce, invalid_email, blocked, spam, unsubscribed), 'temporary' (soft_bounce, deferred), 'ok' (delivered, opened, click) or 'unknown'. */
+    public static function classify_event(string $event): string;
+}
+```
+
+| Module | Files you own |
+|---|---|
+| brevo | `classes/local/brevo.php`, `classes/local/brevo_client.php` (HTTP via Moodle `\curl`), `brevo_webhook.php`, `classes/task/sync_brevo_events.php`, checks `brevo_smtp`, `brevo_events`, `tests/brevo_test.php`, `lang_fragments/brevo.php` |
+| dussmann | checks `smtp_reachable`, `email_disabled`, `placeholder_emails`, `inaz_sync`; rewrite of check `signin_methods` (no OAuth2 assumption); the `reenable` rollout mode in `classes/local/rollout_manager.php`, `classes/form/rollout_form.php`, `rollout.php`, `classes/check/rollout_status.php`, `tests/rollout_test.php`; `tests/dussmann_test.php`; `lang_fragments/dussmann.php` (and edits to `lang_fragments/rollout.php` / `mail.php` only for strings of files you rewrite) |
+
 ## Rules
 
 1. Moodle coding style. GPL header, phpdoc with `@package local_inrebus`, `@copyright 2026 inRebus Digital Learning`, `@license https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later`. No closing `?>`.

@@ -45,6 +45,16 @@ $tasks = [
         'month' => '*',
         'dayofweek' => '*',
     ],
+    // Pulls delivery events from the Brevo API (used when the webhook is not set up, and to fill gaps).
+    [
+        'classname' => '\local_inrebus\task\sync_brevo_events',
+        'blocking' => 0,
+        'minute' => 'R',
+        'hour' => '*',
+        'day' => '*',
+        'month' => '*',
+        'dayofweek' => '*',
+    ],
     // Sends queued rollout invitations: the pilot, then one batch per interval after approval.
     [
         'classname' => '\local_inrebus\task\process_rollouts',

@@ -24,7 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-if ($hassiteconfig || has_capability('local/inrebus:view', context_system::instance())) {
+if ($hassiteconfig || has_any_capability(
+        ['local/inrebus:view', 'local/inrebus:managerollout', 'local/inrebus:approvegate'], context_system::instance())) {
     $ADMIN->add('localplugins', new admin_category('local_inrebus_category',
         new lang_string('pluginname', 'local_inrebus')));
 
@@ -34,7 +35,7 @@ if ($hassiteconfig || has_capability('local/inrebus:view', context_system::insta
 
     $ADMIN->add('local_inrebus_category', new admin_externalpage('local_inrebus_rollouts',
         new lang_string('rollouts', 'local_inrebus'),
-        new moodle_url('/local/inrebus/rollout.php'), 'local/inrebus:managerollout'));
+        new moodle_url('/local/inrebus/rollout.php'), ['local/inrebus:managerollout', 'local/inrebus:approvegate']));
 
     $ADMIN->add('local_inrebus_category', new admin_externalpage('local_inrebus_certgaps',
         new lang_string('certgaps', 'local_inrebus'),
@@ -81,6 +82,33 @@ if ($hassiteconfig || has_capability('local/inrebus:view', context_system::insta
         $settings->add(new admin_setting_configtext('local_inrebus/retrybatch',
             new lang_string('retrybatch', 'local_inrebus'),
             new lang_string('retrybatch_desc', 'local_inrebus'), 50, PARAM_INT));
+
+        // Brevo as the SMTP sender.
+        $settings->add(new admin_setting_heading('local_inrebus/brevoheading',
+            new lang_string('brevoheading', 'local_inrebus'),
+            new lang_string('brevoheading_desc', 'local_inrebus')));
+        $settings->add(new admin_setting_configpasswordunmask('local_inrebus/brevoapikey',
+            new lang_string('brevoapikey', 'local_inrebus'),
+            new lang_string('brevoapikey_desc', 'local_inrebus'), ''));
+        $settings->add(new admin_setting_configtext('local_inrebus/brevosenderdomain',
+            new lang_string('brevosenderdomain', 'local_inrebus'),
+            new lang_string('brevosenderdomain_desc', 'local_inrebus'), '', PARAM_HOST));
+        $settings->add(new admin_setting_configpasswordunmask('local_inrebus/brevowebhooktoken',
+            new lang_string('brevowebhooktoken', 'local_inrebus'),
+            new lang_string('brevowebhooktoken_desc', 'local_inrebus'), ''));
+
+        // Dussmann / Inaz.
+        $settings->add(new admin_setting_heading('local_inrebus/inazheading',
+            new lang_string('inazheading', 'local_inrebus'), ''));
+        $settings->add(new admin_setting_configtextarea('local_inrebus/placeholderpatterns',
+            new lang_string('placeholderpatterns', 'local_inrebus'),
+            new lang_string('placeholderpatterns_desc', 'local_inrebus'), '', PARAM_RAW_TRIMMED));
+        $settings->add(new admin_setting_configtextarea('local_inrebus/externalauths',
+            new lang_string('externalauths', 'local_inrebus'),
+            new lang_string('externalauths_desc', 'local_inrebus'), '', PARAM_RAW_TRIMMED));
+        $settings->add(new admin_setting_configtext('local_inrebus/inaztaskclass',
+            new lang_string('inaztaskclass', 'local_inrebus'),
+            new lang_string('inaztaskclass_desc', 'local_inrebus'), '', PARAM_RAW_TRIMMED));
 
         // Welcome emails (issue 4).
         $settings->add(new admin_setting_heading('local_inrebus/welcomeheading',

@@ -41,6 +41,14 @@ final class registry {
         'bounce_threshold',
         'recipient_domains',
         'signin_methods',
+        // Mail transport and Dussmann email state: issues 3, 5, 6.
+        'smtp_reachable',
+        'email_disabled',
+        'placeholder_emails',
+        'inaz_sync',
+        // Brevo as the SMTP sender.
+        'brevo_smtp',
+        'brevo_events',
         // Welcome and rollout: issues 4 and 6.
         'welcome_config',
         'rollout_status',
