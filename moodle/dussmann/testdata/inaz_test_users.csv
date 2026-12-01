@@ -1,0 +1,26 @@
+username,firstname,lastname,email,auth,idnumber,institution,department,city,country,lang,emailstop,suspended,cohort1
+tstmrc80a01z999i,Marco,Test-Inaz,test.inaz+01@inrebusdl.it,manual,900001,Dussmann Service (TEST),Pulizie,Milano,IT,it,1,0,INAZ_TEST
+tstgli81b02z999j,Giulia,Test-Inaz,test.inaz+02@inrebusdl.it,manual,900002,Dussmann Service (TEST),Ristorazione,Roma,IT,it,1,0,INAZ_TEST
+tstlcu82c03z999j,Luca,Test-Inaz,test.inaz+03@inrebusdl.it,manual,900003,Dussmann Service (TEST),Facility,Torino,IT,it,1,0,INAZ_TEST
+tstsra83d04z999e,Sara,Test-Inaz,test.inaz+04@inrebusdl.it,manual,900004,Dussmann Service (TEST),Sicurezza,Napoli,IT,it,1,0,INAZ_TEST
+tstpla84e05z999e,Paolo,Test-Inaz,test.inaz+05@inrebusdl.it,manual,900005,Dussmann Service (TEST),Logistica,Bologna,IT,it,1,0,INAZ_TEST
+tstlne85h06z999f,Elena,Test-Inaz,test.inaz+06@inrebusdl.it,manual,900006,Dussmann Service (TEST),Pulizie,Milano,IT,it,1,0,INAZ_TEST
+tstndr86l07z999x,Andrea,Test-Inaz,test.inaz+07@inrebusdl.it,manual,900007,Dussmann Service (TEST),Ristorazione,Roma,IT,it,1,0,INAZ_TEST
+tstchr87m08z999n,Chiara,Test-Inaz,test.inaz+08@inrebusdl.it,manual,900008,Dussmann Service (TEST),Facility,Torino,IT,it,1,0,INAZ_TEST
+tstdvd88p09z999h,Davide,Test-Inaz,test.inaz+09@inrebusdl.it,manual,900009,Dussmann Service (TEST),Sicurezza,Napoli,IT,it,1,0,INAZ_TEST
+tstfrn89r10z999e,Francesca,Test-Inaz,test.inaz+10@inrebusdl.it,manual,900010,Dussmann Service (TEST),Logistica,Bologna,IT,it,1,0,INAZ_TEST
+tstmtt90s11z999t,Matteo,Test-Inaz,test.inaz+11@inrebusdl.it,manual,900011,Dussmann Service (TEST),Pulizie,Milano,IT,it,1,0,INAZ_TEST
+tstvln91t12z999u,Valentina,Test-Inaz,test.inaz+12@inrebusdl.it,manual,900012,Dussmann Service (TEST),Ristorazione,Roma,IT,it,1,0,INAZ_TEST
+tstsmn92a13z999v,Simone,Test-Inaz,test.inaz+13@inrebusdl.it,manual,900013,Dussmann Service (TEST),Facility,Torino,IT,it,1,0,INAZ_TEST
+tstlra93b14z999t,Laura,Test-Inaz,test.inaz+14@inrebusdl.it,manual,900014,Dussmann Service (TEST),Sicurezza,Napoli,IT,it,1,0,INAZ_TEST
+tststf94c15z999v,Stefano,Test-Inaz,test.inaz+15@inrebusdl.it,manual,900015,Dussmann Service (TEST),Logistica,Bologna,IT,it,1,0,INAZ_TEST
+tstlss80d16z999x,Alessia,Test-Inaz,test.inaz+16@inrebusdl.it,manual,900016,Dussmann Service (TEST),Pulizie,Milano,IT,it,0,0,INAZ_TEST
+tstrbr81e17z999v,Roberto,Test-Inaz,test.inaz+17@inrebusdl.it,manual,900017,Dussmann Service (TEST),Ristorazione,Roma,IT,it,0,0,INAZ_TEST
+tstmrt82h18z999l,Martina,Test-Inaz,test.inaz+18@inrebusdl.it,manual,900018,Dussmann Service (TEST),Facility,Torino,IT,it,0,0,INAZ_TEST
+tstgrg83l19z999i,Giorgio,Test-Inaz,test.inaz+19@inrebusdl.it,manual,900019,Dussmann Service (TEST),Sicurezza,Napoli,IT,it,0,0,INAZ_TEST
+tstfdr84m20z999n,Federica,Test-Inaz,test.inaz+20@inrebusdl.it,manual,900020,Dussmann Service (TEST),Logistica,Bologna,IT,it,0,0,INAZ_TEST
+tstntn85p21z999j,Antonio,Test-Inaz,nomail+21@placeholder.invalid,manual,900021,Dussmann Service (TEST),Pulizie,Milano,IT,it,1,0,INAZ_TEST
+tstslv86r22z999x,Silvia,Test-Inaz,nomail+22@placeholder.invalid,manual,900022,Dussmann Service (TEST),Ristorazione,Roma,IT,it,1,0,INAZ_TEST
+tstfba87s23z999s,Fabio,Test-Inaz,nomail+23@placeholder.invalid,manual,900023,Dussmann Service (TEST),Facility,Torino,IT,it,1,0,INAZ_TEST
+tstlri88t24z999t,Ilaria,Test-Inaz,test.inaz+24@inrebusdl.it,manual,900024,Dussmann Service (TEST),Sicurezza,Napoli,IT,it,1,1,INAZ_TEST
+tstcld89a25z999t,Claudio,Test-Inaz,test.inaz+25@inrebusdl.it,manual,900025,Dussmann Service (TEST),Logistica,Bologna,IT,it,1,0,INAZ_TEST
