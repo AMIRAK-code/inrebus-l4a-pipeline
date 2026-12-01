@@ -58,6 +58,7 @@ final class registry {
         // SCORM: issue 7.
         'scorm_settings',
         'scorm_lost_completion',
+        'inaz_completion',
     ];
 
     /**

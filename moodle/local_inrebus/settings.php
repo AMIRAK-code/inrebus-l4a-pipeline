@@ -109,6 +109,9 @@ if ($hassiteconfig || has_any_capability(
         $settings->add(new admin_setting_configtext('local_inrebus/inaztaskclass',
             new lang_string('inaztaskclass', 'local_inrebus'),
             new lang_string('inaztaskclass_desc', 'local_inrebus'), '', PARAM_RAW_TRIMMED));
+        $settings->add(new admin_setting_configtextarea('local_inrebus/inazokresults',
+            new lang_string('inazokresults', 'local_inrebus'),
+            new lang_string('inazokresults_desc', 'local_inrebus'), 'OK', PARAM_RAW_TRIMMED));
 
         // Welcome emails (issue 4).
         $settings->add(new admin_setting_heading('local_inrebus/welcomeheading',

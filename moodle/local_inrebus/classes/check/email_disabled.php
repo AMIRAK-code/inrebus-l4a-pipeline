@@ -17,6 +17,7 @@
 namespace local_inrebus\check;
 
 use core\check\result;
+use local_inrebus\local\inaz;
 
 /**
  * Finds active users whose email is switched off (user.emailstop = 1), issues 5 and 6.
@@ -52,18 +53,50 @@ class email_disabled extends base {
     /**
      * Counts of active users with emailstop = 1 by auth.
      *
+     * Where erp_user_update exists, Inaz users are counted as their own group (inaz_count()) and left out here.
+     *
      * @param bool $placeholder True for placeholder addresses, false for real addresses.
      * @return int[] Counts keyed by auth.
      */
     private function counts(bool $placeholder): array {
+        return $this->query_counts($placeholder, false);
+    }
+
+    /**
+     * Number of active Inaz users (members of erp_user_update) with emailstop = 1.
+     *
+     * @param bool $placeholder True for placeholder addresses, false for real addresses.
+     * @return int
+     */
+    private function inaz_count(bool $placeholder): int {
+        return array_sum($this->query_counts($placeholder, true));
+    }
+
+    /**
+     * Counts of active users with emailstop = 1 by auth, for Inaz members or for everybody else.
+     *
+     * @param bool $placeholder True for placeholder addresses, false for real addresses.
+     * @param bool $inazmembers True for members of erp_user_update only.
+     * @return int[] Counts keyed by auth.
+     */
+    private function query_counts(bool $placeholder, bool $inazmembers): array {
         global $DB;
 
         [$cond, $params] = placeholder_emails::sql_condition('u.email');
         $params += ['guest' => 'guest', 'nologin' => 'nologin'];
+        $inaz = inaz::user_ids_sql();
+        $inazsql = '';
+        if ($inaz === null && $inazmembers) {
+            return [];
+        }
+        if ($inaz !== null) {
+            $inazsql = 'AND u.id ' . ($inazmembers ? 'IN' : 'NOT IN') . " ($inaz[0])";
+            $params += $inaz[1];
+        }
         $sql = "SELECT u.auth, COUNT(1) AS total
                   FROM {user} u
                  WHERE u.deleted = 0 AND u.suspended = 0 AND u.username <> :guest AND u.auth <> :nologin
-                       AND u.emailstop = 1 AND " . ($placeholder ? $cond : "NOT ($cond)") . "
+                       AND u.emailstop = 1 $inazsql AND " . ($placeholder ? $cond : "NOT ($cond)") . "
               GROUP BY u.auth
               ORDER BY u.auth";
         $counts = [];
@@ -81,8 +114,10 @@ class email_disabled extends base {
     protected function evaluate(): result {
         $real = $this->counts(false);
         $placeholder = $this->counts(true);
-        $realtotal = array_sum($real);
-        $placeholdertotal = array_sum($placeholder);
+        $inazreal = $this->inaz_count(false);
+        $inazplaceholder = $this->inaz_count(true);
+        $realtotal = array_sum($real) + $inazreal;
+        $placeholdertotal = array_sum($placeholder) + $inazplaceholder;
 
         $auths = array_unique(array_merge(array_keys($real), array_keys($placeholder)));
         sort($auths);
@@ -92,6 +127,9 @@ class email_disabled extends base {
         $table->data = [];
         foreach ($auths as $auth) {
             $table->data[] = [s($auth), $real[$auth] ?? 0, $placeholder[$auth] ?? 0];
+        }
+        if ($inazreal || $inazplaceholder) {
+            $table->data[] = [get_string('inaz_usergroup', 'local_inrebus'), $inazreal, $inazplaceholder];
         }
         $details = '';
         if ($table->data) {

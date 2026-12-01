@@ -17,6 +17,7 @@
 namespace local_inrebus\check;
 
 use core\check\result;
+use local_inrebus\local\inaz;
 use local_inrebus\local\mailer;
 
 /**
@@ -26,6 +27,9 @@ use local_inrebus\local\mailer;
  * marked "external sign-in (no password email)". Manual accounts that still wait for their password email
  * and learners who never signed in are counted. If externalauths is empty but users have an auth plugin
  * that is not enabled in $CFG->auth, that is most likely a custom external sign-in the checker should know about.
+ *
+ * Where Dussmann's erp_user_update table exists, Inaz users are identified by membership in it (whatever their
+ * auth value) and reported as their own group; the per-auth rows then cover the other users only.
  *
  * @package    local_inrebus
  * @copyright  2026 inRebus Digital Learning
@@ -59,12 +63,48 @@ class signin_methods extends base {
     private function active_by_auth(): array {
         global $DB;
 
+        [$notinaz, $inazparams] = $this->inaz_condition('id', false);
         return $DB->get_records_sql("SELECT auth, COUNT(1) AS total,
                                              SUM(CASE WHEN lastaccess = 0 THEN 1 ELSE 0 END) AS never
                                         FROM {user}
-                                       WHERE deleted = 0 AND suspended = 0 AND username <> :guest
+                                       WHERE deleted = 0 AND suspended = 0 AND username <> :guest $notinaz
                                     GROUP BY auth
-                                    ORDER BY auth", ['guest' => 'guest']);
+                                    ORDER BY auth", ['guest' => 'guest'] + $inazparams);
+    }
+
+    /**
+     * SQL condition on a user id column for membership (or not) in the Inaz user table.
+     *
+     * @param string $column Column to test, such as id or u.id.
+     * @param bool $member True for Inaz users, false for everybody else.
+     * @return array [sql starting with AND (empty when erp_user_update is absent and $member is false), params]
+     */
+    private function inaz_condition(string $column, bool $member): array {
+        $inaz = inaz::user_ids_sql();
+        if ($inaz === null) {
+            return [$member ? 'AND 1 = 0' : '', []];
+        }
+        return ["AND $column " . ($member ? 'IN' : 'NOT IN') . " ($inaz[0])", $inaz[1]];
+    }
+
+    /**
+     * Active Inaz users (members of erp_user_update): total and never signed in.
+     *
+     * @return \stdClass|null Null when the Inaz user table does not exist.
+     */
+    private function inaz_group(): ?\stdClass {
+        global $DB;
+
+        if (inaz::user_ids_sql() === null) {
+            return null;
+        }
+        [$member, $params] = $this->inaz_condition('u.id', true);
+        $row = $DB->get_record_sql("SELECT COUNT(1) AS total,
+                                           COALESCE(SUM(CASE WHEN u.lastaccess = 0 THEN 1 ELSE 0 END), 0) AS never
+                                      FROM {user} u
+                                     WHERE u.deleted = 0 AND u.suspended = 0 AND u.username <> :guest $member",
+            ['guest' => 'guest'] + $params);
+        return (object) ['total' => (int) $row->total, 'never' => (int) $row->never];
     }
 
     /**
@@ -77,13 +117,14 @@ class signin_methods extends base {
     private function waiting_by_auth(): array {
         global $DB;
 
+        [$notinaz, $inazparams] = $this->inaz_condition('u.id', false);
         $rows = $DB->get_records_sql("SELECT u.auth, COUNT(1) AS total
                                         FROM {user} u
                                         JOIN {user_preferences} p ON p.userid = u.id AND p.name = :prefname
                                              AND " . $DB->sql_compare_text('p.value', 2) . " = :prefvalue
-                                       WHERE u.deleted = 0 AND u.suspended = 0 AND u.auth <> :nologin
+                                       WHERE u.deleted = 0 AND u.suspended = 0 AND u.auth <> :nologin $notinaz
                                     GROUP BY u.auth",
-            ['prefname' => 'create_password', 'prefvalue' => '1', 'nologin' => 'nologin']);
+            ['prefname' => 'create_password', 'prefvalue' => '1', 'nologin' => 'nologin'] + $inazparams);
         $counts = [];
         foreach ($rows as $row) {
             $counts[$row->auth] = (int) $row->total;
@@ -138,7 +179,16 @@ class signin_methods extends base {
             $table->data[] = [s($auth), $kind, $isenabled ? $yes : $no, (int) $row->total, (int) $row->never,
                 $isexternal ? '-' : ($waiting[$auth] ?? 0)];
         }
+        $inazgroup = $this->inaz_group();
+        if ($inazgroup) {
+            $table->data[] = [get_string('inaz_usergroup', 'local_inrebus'),
+                get_string('mail_signin_external', 'local_inrebus'), $yes, $inazgroup->total, $inazgroup->never, '-'];
+            $externalusers += $inazgroup->total;
+        }
         $details = \html_writer::table($table);
+        if ($inazgroup) {
+            $details .= \html_writer::tag('p', get_string('inaz_usergroup_help', 'local_inrebus'));
+        }
         if ($external) {
             $details .= \html_writer::tag('p', get_string('mail_signin_externallist', 'local_inrebus', s(implode(', ', $external))));
         }
